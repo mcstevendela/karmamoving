@@ -1,0 +1,57 @@
+{# --------- VERSION 1 ------------- #}
+<section id="logoAndNav" class="v1 relative bg-light">
+	<div class="container mx-auto">
+		<!-- Nav -->
+		<div class="flex flex-row items-center z-20 py-4 md:py-3">
+			<!-- Logo -->
+			<div class="logo-wrapper mr-auto">
+				<a href="{{ site.link }}">
+					{% include 'partial/logo.twig' %}
+				</a>
+			</div>
+			<!-- End Logo -->
+			<div class="flex flex-row lg:flex-col items-center z-10 lg:pr-0">
+				
+				<div id="top-header" class="lg:flex hidden lg:block gap-5 flex-row items-center z-10 text-lg">
+					{% if global.header_top.address %}
+					<p class="my-auto text-gray">{{ global.header_top.address }}</p>
+					{% endif %}
+					{% if global.header_top.phone.phone_link and global.header_top.phone.phone_number and global.header_top.phone.phone_icon_for_desktop %}
+						<a href={{ global.header_top.phone.phone_link }} class="mobile flex items-center gap-3 text-gray hover:text-green">
+							<img class="injectable w-8 h-8 fill-green"  src={{ global.header_top.phone.phone_icon_for_desktop }} alt="mobile number">
+							<span>{{ global.header_top.phone.phone_number }}</span>
+						</a>
+					{% endif %}
+					{% if global.header_top.button and global.header_top.button.button_title and global.header_top.button.button_link and global.header_top.button.button_icon %}
+						<a name="" id="" class="flex items-center gap-[10px] btn btn-secondary btn-bold" href={{ global.header_top.button.button_link.url }} role="button">
+							{{ global.header_top.button.button_title }}
+							<img class="injectable w-7 h-7 fill-white btn-icon" src={{ global.header_top.button.button_icon }} alt="Get Estimate">
+						</a>
+					{% endif %}
+				</div>
+
+				<div class="flex flex-row lg:flex-col items-center z-10 ml-auto lg:pr-0 lg:pt-[1.125rem] lg:pb-1">
+					<div class="flex gap-[45px] mobile-menu items-center v1 lg:hidden">
+						{% if global.header_top.phone.phone_icon_for_mobile %}
+							<figure class="lg:hidden block bg-primary p-2 rounded-full">
+								<a href={{ global.header_top.phone.phone_link }}>
+									<img class="injectable w-9 h-9 fill-white" src={{ global.header_top.phone.phone_icon_for_mobile }} alt="res-phone">
+								</a>
+							</figure>
+						{% endif %}
+						{% include 'partial/mobile-menu.twig'%}
+					</div>
+					<!-- Navigation -->
+					<div class="desktop-menu v1 text-secondary hidden lg:inline-block ">
+						{% include 'partial/menu.twig'%}
+					</div>
+					<!-- End Navigation -->
+				</div>
+				<!-- End Navigation -->
+			</div>
+		</div>
+		<!-- End Nav -->
+	</div>
+
+</section>
+

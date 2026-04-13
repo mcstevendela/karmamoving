@@ -1,0 +1,82 @@
+.menu-wrap {
+    @apply font-menu;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    box-shadow: none;
+    width: auto;
+    height: auto;
+    background: transparent;
+    right: 0;
+    padding: 0;
+    align-items: center;
+
+    nav {
+        list-style: none;
+        margin-top: 0;
+        margin-bottom: 0;
+        flex-direction: row;
+      
+
+        .top-menu-link {
+            margin-bottom: 0;
+            transition: 0.2s ease;
+            margin-left: 3rem;
+            @apply text-gray;
+            @apply font-semibold;
+
+            .nav-link{
+                font-weight: 400;
+            }
+
+            .drop-menu {
+                width: max-content;
+                display: none;
+
+                .dropdown-link {
+                    @apply text-white;
+
+                    &:hover {
+                        @apply text-accent;
+                    }
+                }
+            }
+
+            &:hover {
+                @apply text-accent;
+                transition: .3s ease;
+                position: relative;
+
+                .drop-menu {
+                    background: linear-gradient(231deg, #1f290b 0%, #1f290b 100%);
+                    position: absolute;
+                    top: 2.2rem;
+                    left: .3rem;
+                    opacity: 1;
+                    display: block;
+                    padding: 1rem;
+                    opacity: 0.95;
+                    border-radius: 0px;
+                    border-bottom: 3px solid #262626;
+                    box-shadow: -1px 11px 18px -2px rgba(0, 0, 0, 0.75);
+                    z-index: 2;
+
+                    >nav-link {
+                        @apply text-black;
+                    }
+                    &::before {
+                        content: '';
+                        top: -1rem;
+                        left: 0;
+                        height: 1.5rem;
+                        width: 100%;
+                        background: transparent;
+                        position: absolute;
+                    }
+                }
+            }
+        }
+
+    }
+
+}

@@ -1,0 +1,48 @@
+{#
+Title: Free Estimate Form
+Description: Free Estimate Form on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields %}
+    <section class="karmamoving-free-estimate-form bg-accent section-spacing px-10">
+        <article class="container mx-auto flex lg:flex-row flex-col">
+            <div class="md:w-full {% if fields.show_button %}lg:w-[70%]{% else %}lg:w-full{% endif %} ">
+                {% if fields.title %}
+                    <h2 class="karmamoving-title-alt">{{ fields.title }}</h2>
+                {% endif %}
+                {% if fields.sub_title %}
+                    <p class="karmamoving-subtitle-alt capitalize">{{ fields.sub_title }}</p>
+                {% endif %}
+                {% if fields.form_shortcode %}
+                    <div class="fluentform w-full pt-[10px] estimate_form">
+                        {{fn('do_shortcode', fields.form_shortcode|striptags)}}
+                    </div>
+                {% endif %}
+            </div>
+            
+            {% if fields.show_button %}
+                <div class="md:w-full lg:w-[30%] flex flex-col items-end max-2md:items-start max-2md:mt-3">
+                    {% if fields.button_title and fields.button_icon %}
+                        <a href="{{fields.button_link.url}}" class="flex font-semibold lg:text-[18px] items-center gap-2 my-auto bg-blue-900 text-white py-3 px-4  uppercase">{{ fields.button_title }}<img src={{ fields.button_icon }}></a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </article>
+    </section>
+
+<style>
+    .estimate_form .ff-btn-submit::after{
+        background-image: url('{{ site.theme.link }}/images/icons/next-arrow-wh.svg');
+        transition: .3s transform;
+    }
+</style>
+{% endif %}

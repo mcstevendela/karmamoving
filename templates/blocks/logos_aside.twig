@@ -1,0 +1,63 @@
+{#
+Title: Logos Aside
+Description: Section with logos on side
+Category: karmamoving-blocks
+Icon: podio
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields %}
+    <section class="karmamoving-logos-aside bg-lightgray py-20">
+        <article class="container mx-auto">
+            {% if fields.title %}
+                <div class="flex flex-col lg:flex-row items-center gap-8">
+                    <div class="flex-auto w-full lg:w-4/12 items-center">
+                        <h2 class="text-primary text-center lg:text-left font-menu text-4xl uppercase items-center">{{ fields.title}}</h2>
+                    </div>
+                    <div class=" lg:w-8/12 justify-end   grid-cols-2 md:grid-cols-5 gap-8 mt-4 lg:mt-0 hidden md:grid">
+                        {% for logo in fields.logo %}
+                            {% if logo.link.url %}
+                                <a href="{{ logo.link.url }}" target="{{ logo.link.target }}">
+                                    <figure>
+                                        <img src="{{ logo.image.url }}" >
+                                    </figure>
+                                  </a>      
+                             {% else %}
+                                <figure>
+                                    <img src="{{ logo.image.url }}" >
+                                </figure>
+                            {% endif %}
+                        {% endfor %}    
+                    </div>
+
+                    <div class="logos relative w-full overflow-hidden md:hidden mt-11">
+                        <div class="swiper-wrapper mb-[1.875rem] flex items-center">
+                           {% for logo in fields.logo %}
+                                {% if logo.link.url %}
+                                    <a href="{{ logo.link.url }}" target="{{ logo.link.target }}" class="swiper-slide">
+                                        <figure >
+                                            <img src="{{ logo.image.url }}" >
+                                        </figure>
+                                    </a>      
+                                {% else %}
+                                    <figure class="swiper-slide">
+                                        <img src="{{ logo.image.url }}" >
+                                    </figure>
+                                {% endif %}
+                        {% endfor %}    
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+
+                </div>
+                
+            {% endif %}
+        </article>
+    </section>
+{% endif %}

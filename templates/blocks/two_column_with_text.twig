@@ -1,0 +1,52 @@
+{#
+Title: two column with text
+Description: two column with text on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields %}
+<section class="bg-grey">
+    <article class="container mx-auto lg:py-120 py-10">
+        <div>
+            <div class="lg:flex 2md:grid 2md:grid-flow-col-1">
+                <div class="w-90 text-blue1 2md:grid 2md:grid-cols-1 max-2md:w-full">
+                    {% if fields.title %}
+                        <h1 class="font-bold text-6xl uppercase w-60 max-2md:text-[30px] max-2md:w-full ">{{ fields.title }}</h1>
+                    {% endif %}
+                    {% if fields.sub_title %}
+                        <h3 class="pt-6 text-[28px] max-2md:text-[18px] font-normal">{{ fields.sub_title }}</h3>
+                    {% endif %}
+                </div>
+                <div class="lg:float-right 2md:float-left">
+                    {% if fields.right_image %}
+                        <figure class="lg:flex-auto">
+                            <img class="pt-6" src={{ fields.right_image }}
+                                alt="truck">
+                        </figure>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="lg:flex 2md:gird gap-14 pt-[30px] max-2md:pt-[20px] text-gray font-normal text-[18px]">
+                <div>
+                    {% if fields.column_one_description %}
+                        <p>{{ fields.column_one_description }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    {% if fields.column_two_description %}
+                        <p>{{ fields.column_two_description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </article>
+</section>
+{% endif %}

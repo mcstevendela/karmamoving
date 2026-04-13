@@ -1,0 +1,54 @@
+{#
+  Title: Slider
+  Description: A custom slider section.
+  Category: formatting
+  Icon: leftright
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="karmamoving-slider gallery_slider  {{ block.className }} section-spacing mb-10">
+	<article class="relative container mx-auto flex flex-wrap ">
+		{% if fields.title and fields.subtitle %}
+			<div class="w-full flex flex-col">
+				<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-primary mb-4">{{fields.title}}</h2>
+				<p class="font-subtitle text-xl text-primary">{{ fields.subtitle }}</h3>
+			</div>
+		{% else %}
+			{% if fields.title %}
+				<h2 class="karmamoving-title">{{ fields.title}}</h2>
+			{% endif %}
+			{% if fields.subtitle %}
+				<p class="karmamoving-subtitle">{{ fields.subtitle }}</h3>
+			{% endif %}
+		{% endif %}
+		<div class="slider-gallery h-[450px] w-full">
+			<div class="swiper-wrapper">
+				{% for slider in fields.slider %}
+					<div class="swiper-slide w-full p-3 mb-8 md:mb-4 lg:mb-0 ">
+						<figure class="w-full h-full">
+							<img class="h-[450px] w-auto object-cover responsive-image" src="{{ slider.image.url}}" alt="{{ slider.image.alt }}" title="{{ slider.image.alt }}">
+						</figure>
+					</div>
+				{% endfor %}
+			</div>
+			<div class="swiper-button-next"></div>
+      		<div class="swiper-button-prev"></div>
+		</div>
+	</article>
+</section>
+<style>
+	.gallery_slider .swiper-button-next::after{
+		background-image: url('{{ site.theme.link }}/images/icons/next-arrow-yellow.svg');
+		margin-top: 8rem;
+	}
+	.gallery_slider .swiper-button-prev::after{
+		background-image: url('{{ site.theme.link }}/images/icons/next-arrow-yellow.svg');
+		margin-top: 8rem;
+	}
+</style>

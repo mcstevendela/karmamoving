@@ -1,0 +1,84 @@
+{#
+  Title: Testimonials Slider
+  Description: Testimonials block
+  Category: karmamoving-blocks
+  Icon: list-view
+  Keywords: testimonials
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+{% if fields.version == 'v1' %}
+
+<section class="karmamoving-testimonials relative z-0  {{ block.className }}" style="background: url('{{ fields.background_image }}'); background-position: center; background-size: cover;" >
+	{% if fields and fields.background_image %}
+		<div class="absolute -z-5 w-full h-full bg-cover opacity-80" style="background: {{fields.overlay_color}};" ></div>
+	{% endif %}
+	<div class="container section-spacing mx-auto z-10 pb-[222px] md:pb-36">
+		<div class="flex flex-col">
+			{% if fields.upper_title and fields.title %}
+				<div class="container mx-auto flex flex-col text-center pb-1 mb-8">
+					<h2 class="font-header text-[42px] lg:text-6xlfont-semibold uppercase lg:w-full text-white">{{ fields.title}}</h2>
+					<h3 class="mb-[50px] md:mb-[70px]  text-base md:text-lg text-white lg:w-10/12 mx-auto">{{ fields.upper_title }}</h3>
+				</div>
+			{% else %}
+				{% if fields.upper_title %}
+					<h3 class="font-header text-4xl mb-8">{{ fields.upper_title }}</h3>
+				{% endif %}
+				{% if fields.title %}
+					<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase mb-14 text-white z-20">{{ fields.title}}</h2>
+				{% endif %}
+			{% endif %}
+			<div class="testimonials">
+				{{fn('do_shortcode', fields.testimonials|striptags)}}
+			</div>
+		</div>
+	</div>
+	{% if fields.show_qoute_image and fields.quote_image %}
+	<figure class="absolute left-0 bottom-5 lg:bottom-[-15%]">
+		<img class="lg:w-[300px] lg:h-[500px] opacity-50" src={{ fields.quote_image }} class="" alt="qoute" srcset="">
+	</figure>
+	{% endif %}
+</section>
+<style>
+	.karmamoving-testimonials .wpsr-swiper-next::after{
+		background-image: url('{{ site.theme.link }}/images/icons/next-arrow-yellow.svg');
+	}
+	.karmamoving-testimonials .wpsr-swiper-prev::after{
+		background-image: url('{{ site.theme.link }}/images/icons/next-arrow-yellow.svg');
+	}
+</style>
+
+{% elseif fields.version == 'v2' %}
+
+<section class="relative karmamoving-testimonials-v2 {{ block.className }}">
+	<div class="container section-spacing mx-auto z-10 pb-[222px] md:pb-36">
+		<div class="flex flex-col">
+			{% if fields.title %}
+				<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase mb-8 text-primary text-center z-20">{{ fields.title}}</h2>
+			{% endif %}
+			<div class="testimonials">
+				{{fn('do_shortcode', fields.testimonials|striptags)}}
+			</div>
+		</div>
+	</div>
+	{% if fields.show_qoute_image and fields.quote_image %}
+	<figure class="absolute left-0 bottom-5 lg:bottom-[-15%]">
+		<img class="lg:w-[300px] lg:h-[500px] opacity-50" src={{ fields.quote_image }} class="" alt="qoute" srcset="">
+	</figure>
+	{% endif %}
+</section>
+<style>
+	.karmamoving-testimonials .wpsr-swiper-next::after{
+		background-image: url('{{ site.theme.link }}/images/icons/next-arrow-yellow.svg');
+	}
+	.karmamoving-testimonials .wpsr-swiper-prev::after{
+		background-image: url('{{ site.theme.link }}/images/icons/next-arrow-yellow.svg');
+	}
+</style>
+
+{% endif %}

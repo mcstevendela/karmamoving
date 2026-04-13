@@ -1,0 +1,59 @@
+{#
+  Title: Banner
+  Description: Banner block
+  Category: karmamoving-blocks
+  Icon: money
+  Keywords: banner
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+
+<section
+	class="karmamoving-main-banner {% if fn('is_front_page') %}banner-spacing{% else %}{% if fields.banner.hp_banner_settings %}banner-spacing{% else %}section-spacing{% endif %}{% endif %} w-full flex flex-col px-5 {{ block.className }}" {# Background settings #} {% if fields.banner.background %} style="background-image: url('{{fields.banner.background}}'); background-size: cover; background-position: {{fields.banner.background_position}}; background-repeat: no-repeat; background-attachment: fixed;" {% else %} style="background-color:{{fields.banner.color}};" {% endif %}>
+
+	{# OVERLAY #}
+	<div class="overlay" style="background: linear-gradient(89.98deg, #1f290b 5.8%, rgba(0, 0, 0, 0.1) 85.87%); background-blend-mode: multiply;"></div>
+
+	<article class="karmamoving-banner-content z-20 container mx-auto">
+		<div class="w-full text-left text-white">
+			{% if fields.banner.title %}
+				<h1 class="banner-title uppercase font-header font-normal">
+					{{fields.banner.title }}</h1>
+			{% endif %}
+			{# Subtitle #}
+			{% if fields.banner.description %}
+				<p class="banner-description font-subtitle font-medium mt-8">{{fields.banner.description}}</p>
+			{% endif %}
+		</div>
+
+		{# Form #}
+		{% if fields.banner.form  %}
+			<form class="baner-form{% if fields.banner.form_style == 'ghost' %}-ghost{% elseif fields.banner.form_style == 'underline'%}-underline{% endif %} md:w-8/12 lg:w-6/12 mt-2">
+				{{fn('do_shortcode', fields.banner.form|striptags)}}
+			</form>
+		{% endif %}
+	</article>
+</section>
+
+{# Button wrap #}
+{% if fields.banner.button %}
+	<div class="">
+		<div class="container mx-auto relative">
+			<div data-aos="fade-up" class="banner-buttons relative z-5 mr-auto w-full lg:w-max flex flex-col lg:flex-row flex-wrap px-[1.875rem] lg:py-10">
+				{% for button in fields.banner.button %}
+					<a href="{{button.btn_link.url}}" class="btn btn-gradient text-left lg:border-r lg:border-b-0 border-b border-r-dark md:text-left font-normal {% if not loop.last %}lg:mr-4 {% else %} !border-r-0 !border-b-0 {% endif %} {% if button.ghost_version %}_light{% endif %}">
+						<span class="flex flex-row justify-between items-center font-subtitle">
+							{{ button.btn_label }}
+							<img class='btn-icon injectable w-10 h-10 ml-4 fill-white' src="{{button.icon.url}}" title="{{ button.icon.title }}"/>
+						</span>
+					</a>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+{% endif %}

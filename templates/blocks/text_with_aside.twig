@@ -1,0 +1,79 @@
+{#
+  Title:Text with aside
+  Description:Text with aside block
+  Category: karmamoving-blocks
+  Icon: money
+  Keywords: banner
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+{% if fields %}
+<section class="aside_form relative z-10">
+	<article class="container mx-auto pt-10">
+        <div class="flex gap-10 max-2md:flex-col-reverse">
+            <div class="section-1 text-blue1 flex-auto w-65 max-2md:w-full py-8">
+                {% if fields.title %}
+                    <h1 class="text-6xl font-header leading-16 font-bold uppercase max-2md:text-[30px]">{{ fields.title }}</h1>
+                {% endif %}
+                {% if fields.sub_title %}
+                    <p class="pt-25 text-[28px] m-0 max-2md:text-[18px]">{{ fields.sub_title }}</p>
+                {% endif %}
+                {% if fields.description %}
+                    <p class="pt-25 text-xl m-0 max-md:text-[16px]">{{ fields.description }}</p>
+                {% endif %}
+                {% if fields.show_second_description_ %}
+                    {% if fields.second_title %}
+                        <h2 class="font-header text-4xl pt-11 max-2md:text-[24px]">{{ fields.second_title }}</h2>
+                    {% endif %}
+                    {% if fields.second_description %}
+                        <div class="bg-lightgray p-30 max-2md:p-5 mt-8">
+                            <ul class="list-decimal m-7">
+                                {% for description in fields.second_description %}
+                                    <li class="lit-30 text-gray text-xl max-md:text-[16px]">{{ description.description }}</p>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+            <aside class="w-35 mt-[-180px] max-2md:mt-0 max-2md:w-full">
+                {% if fields.aside_bar_link %}
+                    <div class="bg-lightgray px-30 py-10 drop-shadow-5xl">
+                        {% if fields.aside_bar_link.title %}
+                            <h2 class="text-3xl font-header text-primary uppercase max-2md:text-[22px]">{{ fields.aside_bar_link.title }}</h2>
+                        {% endif %}
+                        {% if fields.aside_bar_link.links %}
+                            <div class="pt-5">
+                                <ul>
+                                    {% for menulink in fields.aside_bar_link.links %}
+                                        <li class="py-3 px-2 border-b border-primary last:border-0">
+                                            <a href="{{ menulink.link.url }}" class="text-primary text-[22px] font-medium hover:text-green max-md:text-[18px]">{{ menulink.link.title }}</a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {% if fields.aside_bar_form %}
+                    <div class="bg-primary px-30 py-7 mt-5">
+                        {% if fields.aside_bar_form.form_title %}
+                            <h2 class="text-3xl font-header text-white text-center max-md:text-[22px] max-md:text-left">{{ fields.aside_bar_form.form_title }}</h2>
+                        {% endif %}
+                        {% if fields.aside_bar_form.form_shortcode %}
+                            <div class="fluentform w-full pt-5 estimate_form">
+                                {{fn('do_shortcode', fields.aside_bar_form.form_shortcode|striptags)}}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </aside>
+        </div>
+	</article>
+</section>
+{% endif %}

@@ -1,0 +1,172 @@
+{#
+Title: Steps
+Description: Steps section.
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields.version == 'v1' %}
+
+    {% if fields %}
+    <section class="karmamoving-steps v1 section-spacing bg-lightgray">
+        <article class="container mx-auto">
+            <div class="steps-grid gap-x-16">
+                {# section image #}
+                {% if fields.section_image %}
+                    <figure class="step-image mt-2">
+                        <img class="responsive-image" src={{ fields.section_image.url }} alt="{{fields.section_image.alt}}">
+                    </figure>
+                {% endif %}
+
+                {# title & subtitle #}
+                {% if fields.title %}
+                    <h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-primary">{{ fields.title }}</h2>
+                {% endif %}
+                {% if fields.sub_title %}
+                    <p class="font-subtitle text-xl ">{{ fields.sub_title }}</p>
+                {% endif %}
+
+                {# steps list #}
+                {% if fields.steps %}
+                    <ol class="steps-list my-8">
+                        {% for step in fields.steps %}
+                            <li class="step-item">
+                                <div class="flex">
+                                    <div class="flex flex-col">
+                                        <div class="border-blue1 border-[1px] w-[84px] h-[84px] lg:w-[112px] lg:h-[112px] flex justify-center items-center rounded-full">
+                                            <span class="karmamoving-title text-accent">{{step.number}}</span>
+                                        </div>
+                                        <div class="h-[59px] flex {% if loop.last %} hidden {% endif %}">
+                                            <div class="border-blue1 border-r-[1px] flex-1"></div>
+                                            <div class="flex-1"></div>
+                                        </div>
+                                    </div>
+
+                                    <span class="text-primary font-header text-2xl uppercase ml-4 mt-4 lg:mt-8 lg:ml-8">{{step.title}}</span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+
+                {# button #}
+                {% if fields.button %}
+                    <a href="{{fields.button.url}}" class="step-button mt-0 btn btn-secondary btn-green flex items-center justify-center gap-3 uppercase">
+                        {{ fields.button.title }}
+                        <img class="injectable btn-icon fill-white" src="{{ site.theme.link }}/images/icons/template01-arrow-white.svg" alt="arrow" />
+                    </a>
+                {% endif %}
+            </div>
+
+            {# <div class="lg:flex gap-20 2md:grid">
+                <div class="flex-auto">
+                    {% if fields.section_image %}
+                        <figure class="lg:flex hidden">
+                            <img src={{ fields.section_image }} alt="">
+                        </figure>
+                    {% endif %}
+                </div> 
+                <div class="flex-auto">
+                    {% if fields.title %}
+                        <h2 class="font-header text-6xl max-2md:text-[30px] font-bold text-blue1 uppercase">{{ fields.title }}</h2>
+                    {% endif %}
+                    {% if fields.sub_title %}
+                        <p class="text-blue1 text-[28px] max-2md:text-[18px] pt-5">{{ fields.sub_title }}</p>
+                    {% endif %}
+                    {% if fields.section_image %}
+                        <figure class="lg:hidden py-10">
+                            <img class="max-2md:w-100" src={{ fields.section_image }} alt="">
+                        </figure>
+                    {% endif %}
+                    <div class="flex lg:gap-5 gap-2">
+                        {% if fields.number_image %}
+                            <figure>
+                                <img class="lg:w-100 w-80" src={{ fields.number_image }} alt="">
+                            </figure>
+                        {% endif %}
+                        <div class="flex flex-col justify-between lg:pl-5 uppercase flex-auto">
+                            {% if fields.title_01 %}
+                                <h4 class="font-header lg:pt-8 max-2md:pt-8 pt-4 text-blue1 text-[18px] lg:text-[26px] font-medium">{{ fields.title_01 }}</h4>
+                            {% endif %}
+                            {% if fields.title_2 %}
+                                <h4 class="font-header text-blue1 text-[18px] lg:text-[26px] font-medium">{{ fields.title_2 }}</h4>
+                            {% endif %}
+                            {% if fields.title_3 %}
+                                <h4 class="font-header lg:pb-8 max-2md:pb-8 pb-4 text-blue1 text-[18px] lg:text-[26px] font-medium">{{ fields.title_3 }}</h4>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if fields.button_title and fields.button_icon %}
+                        <a href="{{fields.button_link.url}}" class="w-max flex uppercase bg-primary text-white font-bold gap-2 p-4 mt-7 items-center">{{ fields.button_title }}<img class="injectable fill-white" src={{ fields.button_icon }} alt="arrow"></a>
+                    {% endif %}
+                </div>
+            </div> #}
+        </article>
+    </section>
+    {% endif %}
+
+{% elseif fields.version == 'v2' %}
+
+    {% if fields %}
+    <section class="karmamoving-steps v2 section-spacing bg-lightgray">
+        <article class="container mx-auto">
+            {% if fields.title %}
+                <h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-primary text-center mb-12">{{ fields.title }}</h2>
+            {% endif %}
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="w-full md:w-1/2 md:pr-12">
+                    {# section image #}
+                    {% if fields.section_image %}
+                        <figure class="step-image mt-2">
+                            <img class="responsive-image" src={{ fields.section_image.url }} alt="{{fields.section_image.alt}}">
+                        </figure>
+                    {% endif %}
+                </div>
+
+                <div class="w-full md:w-1/2 md:pl-12">
+                    {# steps list #}
+                    {% if fields.steps %}
+                        <ol class="steps-list my-8">
+                            {% for step in fields.steps %}
+                                <li class="step-item">
+                                    <div class="flex">
+                                        <div class="flex flex-col">
+                                            <div class="bg-primary border-green border-[1px] w-[84px] h-[84px] lg:w-[112px] lg:h-[112px] flex justify-center items-center rounded-full">
+                                                <img src="{{step.icon.url}}" class="w-1/2 h-auto mx-auto">
+                                            </div>
+                                            <div class="h-[59px] flex {% if loop.last %} hidden {% endif %}">
+                                                <div class="border-green border-r-[2px] flex-1"></div>
+                                                <div class="flex-1"></div>
+                                            </div>
+                                        </div>
+                                        <div class="">
+                                            <p class="block text-accent font-header text-2xl ml-4 mt-4 lg:ml-8">{{step.upper_title}}</p>
+                                            <p class=" text-gray md:text-lg ml-4 mt-4 lg:ml-8">{{step.title}}</p>
+                                        </div>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% endif %}
+
+                    {# button #}
+                    {% if fields.button %}
+                        <a href="{{fields.button.url}}" class="step-button py-5 mt-12 btn btn-bold btn-secondary flex items-center justify-center gap-3 uppercase">
+                            {{ fields.button.title }}
+                            <img class="injectable btn-icon fill-white" src="{{ site.theme.link }}/images/icons/template01-arrow-white.svg" alt="arrow" />
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    </section>
+    {% endif %}
+
+{% endif %}

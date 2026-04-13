@@ -1,0 +1,128 @@
+// overlays
+.karmamoving-free-estimate-form,
+.aside_form {
+    .estimate_form .ff-btn-submit {
+        @apply font-button;
+        background-color: #f4cb38 !important;
+        padding: 15px 30px !important;
+        margin-top: 1rem;
+        display: flex;
+        gap: 10px;
+        color: #00153e !important;
+        border-radius: 0px !important;
+
+
+        &::after {
+            content: '';
+            background-image: url('../images/icons/next-arrow-dark.svg');
+            transition: .3s transform;
+            display: block;
+            width: 30px;
+            height: 30px;
+            background-size: cover;
+            background-position: center center;
+        }
+
+        &:hover {
+            @apply text-accent;
+            opacity: 1;
+        }
+
+        &:hover::after {
+            transform: translateX(8px);
+        }
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .ff-el-form-control {
+        padding: 1.25rem !important;
+        color: #5F6673 !important;
+        box-shadow: 4px 4px 6px 0px #0000000F;
+        border: none;
+    }
+
+    .fluentform .ff-el-form-control:-ms-input-placeholder {
+        @apply text-gray;
+        opacity: 1
+    }
+
+    .fluentform .ff-el-form-control::-moz-placeholder {
+        @apply text-gray;
+        opacity: 1
+    }
+
+    .fluentform .ff-el-form-control::placeholder {
+        @apply text-gray;
+        opacity: 1
+    }
+}
+
+.karmamoving-mainform {
+    .choices__list--dropdown {
+        overflow-y: hidden;
+        text-align: left;
+    }
+
+    .fluentform .ff-el-form-control,
+    .frm-fluent-form .choices__inner {
+        @apply border-stone-300 text-gray w-11/12 mx-auto;
+        background: transparent;
+        border-top: none;
+        border-right: none;
+        border-left: none;
+        border-bottom: 1px solid;
+    }
+
+    .ff-el-form-control {
+        @apply bg-white text-gray;
+        border-radius: 0 !important;
+    }
+}
+
+
+.fluentform {
+    .ff-el-group {
+        @apply mb-4;
+    }
+
+    .ff-el-form-control {
+        @apply bg-white text-gray rounded-3xl;
+        padding: .6rem 1rem;
+    }
+
+    .ff-el-form-control:not([size]):not([multiple]) {
+        height: auto !important;
+        border-radius: 0;
+    }
+
+    .ff_submit_btn_wrapper {
+        @apply text-center;
+        margin-bottom: 0 !important;
+
+        .btn {
+            @apply font-medium;
+            margin-bottom: 0;
+            width: auto;
+        }
+    }
+
+    // Multi step
+    .step-nav {
+        .ff-btn {
+            @extend .btn;
+        }
+
+        .ff-btn-next,
+        .ff-btn-prev {
+            @apply bg-dark;
+        }
+
+    }
+
+    .ff-el-progress-bar {
+        @apply bg-primary;
+    }
+}

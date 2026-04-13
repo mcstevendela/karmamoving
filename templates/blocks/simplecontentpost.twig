@@ -1,0 +1,29 @@
+{#
+  Title: Simplecontent
+  Description: Simple Content block
+  Category: formatting
+  Icon: editor-alignleft
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="karmamoving-simplecontentpost bg-white v1 pt-4 pb-4 {{ block.className }}">
+	<div class="container mx-auto">
+		{% if fields.title %}
+			<div class="flex flex-col-reverse md:flex-row justify-between">
+				<h2 class="w-full text-left karmamoving-title">
+					{{fields.title}}</h2>
+			</div>
+		{% endif %}
+		<div class="karmamoving-content">
+			{{fields.description}}</div>
+		{% if fields.button %}
+			<a href="{{fields.button.url}}" class="btn inline-block btn-primary">{{fields.button.title}}</a>
+		{% endif %}
+	</div>
+</section>

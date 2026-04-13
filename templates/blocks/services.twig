@@ -1,0 +1,42 @@
+{#
+Title: Services
+Description: Services on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields %}
+<section class="karmamoving-services section-spacing">
+	<article class="container mx-auto">
+		<div>
+			<div>
+                {% if fields.title %}
+				    <h2 class="font-header-light font-semibold text-left md:text-center text-2xl md:text-[28px] lg:text-[2rem] md:leading-[125%] text-blue1 uppercase m-0">{{ fields.title }}/>
+                {% endif %}
+			</div>
+			<div class="grid grid-cols-5 lg:grid-cols-none lg:grid-flow-col mt-12 md:mt-20 justify-between gap-y-8 lg:gap-y-0">   
+                {% for service in fields.services %}
+                    <div class="services col-span-2 lg:col-auto" data-aos="fade-up">
+                        {% if service.service_image %}
+                            <figure>
+                                <img class="injectable w-auto max-w-[70px]" src={{ service.service_image }} alt="service_image">
+                            </figure>
+                        {% endif %}
+                        {% if service.service_title %}
+                            <p class="font-subtitle text-lg text-dark mt-4">{{ service.service_title }}</p>
+                        {% endif %}
+                    </div>
+                    {% if loop.index != 4 %} <div class="line border-l col-span-1 lg:col-span-auto justify-self-center lg:justify-self-auto border-dark {% if loop.index == 2 %} hidden lg:block{% endif %}" ></div>{% endif %}
+                {% endfor %}
+			</div>
+		</div>
+	</article>
+</section>
+{% endif %}

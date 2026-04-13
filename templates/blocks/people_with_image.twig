@@ -1,0 +1,53 @@
+{#
+Title: People with image
+Description: People with image on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields %}
+<section class="bg-[#f5f6f9]">
+    <article class="container mx-auto section-spacing">
+        <div>
+            <div>
+                {% if fields.title %}
+                    <h2 class="karmamoving-title">{{ fields.title }}</h2>
+                {% endif %}
+                {% if fields.sub_title %}
+                    <p class="karmamoving-subtitle">{{ fields.sub_title }}</p>
+                {% endif %}
+            </div>
+            {% if fields.team_member %}
+                <div class="md:grid grid-cols-2 md:gap-8 md:gap-y-16 mt-9 lg:mt-12">
+                    {% for member in fields.team_member %}
+                        <div class="flex items-center max-2md:py-3">
+                            {% if member.member_image %}
+                                <figure class="w-[150px] lg:w-[240px] mr-5 lg:mr-8">
+                                    <img class="rounded-full"
+                                        src={{ member.member_image }}
+                                        alt="team-1">
+                                </figure>
+                            {% endif %}
+                            <div class="pl-5 lg:pl-8 capitalize border-l-[1px] border-blue1 flex flex-col items-start max-2md:w-[65%]">
+                                {% if member.member_name %}
+                                    <h2 class="font-subtitle text-blue1 md:text-[22px] text-lg">{{ member.member_name }}</h2>
+                                {% endif %}
+                                {% if member.member_position %}
+                                    <h3 class="text-gray m-0 pt-2 md:text-lg text-base">{{ member.member_position }}</h3>
+                                {% endif %}
+                                
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+    </article>
+</section>
+{% endif %}

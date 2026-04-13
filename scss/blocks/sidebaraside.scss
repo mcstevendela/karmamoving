@@ -1,0 +1,129 @@
+.karmamoving-sidebar-aside, .karmamoving-gallery-aside {
+    aside h3 {
+        @apply font-header;
+    }
+    .main-content {
+        h2 {
+            @apply font-header text-primary text-3xl mb-4;
+        }
+
+        h3 {
+            @apply text-[20px] leading-[136%] font-medium text-blue1 mb-2 lg:mb-4;
+
+            b, strong{
+                font-weight: bolder;
+                @apply text-black;    
+            }
+        }
+
+        ul {
+            br {
+                display: none;
+            }
+
+            list-style: disc;
+            margin-left: 2rem;
+            margin-bottom: 1.3rem;
+
+            li {
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        ol {
+            br {
+                display: none;
+            }
+
+            list-style: decimal;
+            margin-left: 2rem;
+            margin-bottom: 1.3rem;
+
+            li {
+                margin-bottom: 1rem;
+            }
+        }
+
+        a {
+            @apply text-accent underline underline-offset-2;
+            cursor: pointer;
+          
+            &:hover {
+                @apply no-underline;
+            }
+            
+        }
+    }
+
+    .sidebar {
+        ol, ul {
+            @apply mt-9;
+        }
+
+        .menu {
+            li {
+                @apply font-subtitle text-blue1 md:text-[22px] text-lg py-5;
+                cursor: pointer;
+                @extend .tr-smooth !optional;
+                &:hover {
+                    @apply text-accent;
+                    @extend .tr-smooth !optional
+                }
+
+                &:not(:last-child) {
+                    border-bottom: 1px solid #012E78;
+                }
+            }
+        }
+    }
+}
+
+.karmamoving-simplecontentpost, .karmamoving-simplecontent{
+    h2 {
+        @apply uppercase font-header font-semibold text-primary text-[24px] md:text-4xl leading-[133%] mb-4 lg:mb-[25px];
+    }
+
+    h3 {
+        @apply text-[22px] leading-[136%] font-medium text-blue1 mb-2 lg:mb-4;
+    }
+
+    .karmamoving-content{
+            a {
+            @apply text-accent underline underline-offset-2;
+            cursor: pointer;
+          
+            &:hover {
+                @apply no-underline;
+            }
+            
+        }
+    }
+}
+
+.karmamoving-sidebar-aside.v2.section-spacing {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.karmamoving-sidebar-aside.v2 .main-content .karmamoving-title {
+  color: #fff;
+  text-transform: inherit;
+  line-height: normal;
+  font-size: 64px;
+}
+
+.karmamoving-sidebar-aside.v2 .main-content .karmamoving-upper-title {
+  font-size: 32px;
+}
+
+.karmamoving-sidebar-aside.v2 .sidebar .menu li {
+  color: #fff;
+}
+
+.karmamoving-sidebar-aside.v2 .sidebar .menu li:hover {
+   @apply text-accent
+}
+
+.karmamoving-sidebar-aside.v2 .sidebar .menu li:not(:last-child) {
+  border-bottom: 1px solid #fff;
+}

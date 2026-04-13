@@ -1,0 +1,92 @@
+{#
+  Title: Sidebar Aside
+  Description: Content with sidebar
+  Category: formatting
+  Icon: align-left
+  Keywords: sidebar
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+{% if fields.version == 'v1' %}
+	<section class="karmamoving-sidebar-aside relative section-spacing {{ block.className }}">
+		<div class="container mx-auto flex flex-row flex-wrap">
+			<div class="main-content w-full lg:w-7/12 pr-4">
+				{% if fields.page_title %}
+					<h2 class="karmamoving-title">{{fields.page_title}}</h2>
+				{% endif %}
+				{% for row in fields.content_row %}
+					<div class="">
+						{% if row.title %}
+							<h2 class='font-header text-primary text-3xl mb-4'>{{row.title}}</h2>
+						{% endif %}
+						{% if row.content %}
+							<div class="karmamoving-content">
+							{{row.content}}
+							</div>
+						{% endif %}
+					</div>
+				{% endfor %}
+			</div>
+			<aside class="sidebar relative z-5 lg:mt-[-120px] flex-col w-full h-fit lg:w-[25rem] lg:ml-auto text-blue1">
+				<div class="menu-wrapper p-11 bg-lightgray" style="box-shadow: 8px 8px 25px 0px #0000001A;">
+					{% for row in fields.sidebar_row %}
+						{% if row.menu_title %}
+							<h3 class="karmamoving-sm-title" style="font-weight: 600;">{{row.menu_title}}</h3>
+						{% endif %}
+						{% if row.menu %}
+							{{row.menu}}
+						{% endif %}
+					{% endfor %}
+				</div>
+				<div class="form-wrapper bg-primary mt-7 p-11 aside_form">
+					{% for row in fields.sidebar_row %}
+						{% if row.form_code %}
+							{% if row.form_title %}
+								<h3 class="karmamoving-sm-title-alt">{{row.form_title}}</h3>
+							{% endif %}
+							<div class="fluentform w-full mt-12 estimate_form">
+								{{fn('do_shortcode', row.form_code|striptags)}}
+							</div>
+						{% endif %}
+					{% endfor %}
+				</div>
+			</aside>
+		</div>
+	</section>
+
+{% elseif fields.version == 'v2' %}
+
+	<section class="karmamoving-sidebar-aside v2 relative section-spacing {{ block.className }}">
+		<img src="{{fields.background_image.url}}" class="w-full h-full absolute z-2 top-0 left-0 object-cover" style="filter: grayscale(100%);">
+		<div class="w-full h-full absolute z-2 top-0 left-0" style="background-color: rgba(0, 0, 0, 0.8);"></div>
+		<div class="container mx-auto flex flex-row flex-wrap relative z-2">
+			<div class="main-content w-full lg:w-7/12 pr-4">
+				<h2 class="karmamoving-title">
+					<span class="block karmamoving-upper-title">{{fields.upper_title}}</span>
+					<span class="text-white">{{fields.page_title}}</span>
+				</h2>
+				<div class="text-white text-xl">
+					{{fields.page_description}}
+				</div>
+			</div>
+			<aside class="sidebar relative z-5 flex-col w-full h-fit lg:w-[25rem] lg:ml-auto text-white">
+				<div class="menu-wrapper p-11 bg-primary" style="box-shadow: 8px 8px 25px 0px #0000001A;">
+					{% for row in fields.sidebar_row %}
+						{% if row.menu_title %}
+							<h3 class="text-4xl">{{row.menu_title}}</h3>
+						{% endif %}
+						{% if row.menu %}
+							{{row.menu}}
+						{% endif %}
+					{% endfor %}
+				</div>
+			</aside>
+		</div>
+	</section>
+
+{% endif %}

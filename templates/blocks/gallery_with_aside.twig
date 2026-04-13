@@ -1,0 +1,52 @@
+{#
+Title: gallery with aside
+Description: gallery with aside on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+
+{% if fields %}
+<section class="karmamoving-gallery-aside section-spacing">
+    <article class="container mx-auto">
+        <div class="flex max-2md:flex-col gap-[50px]">
+            <div class="mx-auto grid md:grid-cols-2 gap-5">
+                {% for image in fields.gallery_images.images %}
+                    <img class="w-50" src="{{image.image}}" alt="">
+                {% endfor %}
+            </div>
+            <aside class="sidebar relative z-10 lg:mt-[-180px] flex-col w-full h-fit lg:w-[25rem] lg:ml-auto text-blue1">
+                <div class="menu-wrapper p-11 bg-lightgray" style="box-shadow: 8px 8px 25px 0px #0000001A;">
+                    {% for row in fields.sidebar_row %}
+                        {% if row.menu_title %}
+                            <h3 class="karmamoving-sm-title" style="font-weight: 600;">{{row.menu_title}}</h3>
+                        {% endif %}
+                        {% if row.menu %}
+                            {{row.menu}}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="form-wrapper bg-primary mt-7 p-11 aside_form">
+                    {% for row in fields.sidebar_row %}
+                        {% if row.form_code %}
+                            {% if row.form_title %}
+                                <h3 class="karmamoving-sm-title-alt">{{row.form_title}}</h3>
+                            {% endif %}
+                            <div class="fluentform w-full mt-12 estimate_form">
+                                {{fn('do_shortcode', row.form_code|striptags)}}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </aside>
+        </div>
+    </article>
+</section>
+{% endif %}

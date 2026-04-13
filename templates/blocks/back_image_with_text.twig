@@ -1,0 +1,31 @@
+    {#
+Title: Back image with text
+Description: Back image with text on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields and fields.background_image %}
+<section class="karmamoving-back-image relative {{ block.className }}" style="background-image: url('{{ fields.background_image }}'); background-size: cover; background-position: center;">
+    {% include 'partial/overlay.twig' %}
+    <article class="container mx-auto section-spacing">
+        <div>
+            {% if fields.title %}
+                <p class="karmamoving-title-alt font-header text-4xl lg:text-6xl uppercase text-white w-80 lg:w-60">{{ fields.title }}</p>
+            {% endif %}
+            {% if fields.sub_title %}
+                <p class="text-white text-[22px] pt-6 lg:w-10/12">{{ fields.sub_title }}</p>
+            {% endif %}
+
+            <a href="{{fields.button_link.url}}" class="flex justify-center items-center gap-[10px] !w-fit btn btn-secondary uppercase mt-8 !border-2  hover:!border-white px-4">{{ fields.button_link.title }}<img class="injectable fill-green btn-icon" src={{ fields.button_icon }}></a>
+        </div>
+    </article>
+</section>
+{% endif %}

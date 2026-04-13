@@ -1,0 +1,238 @@
+a {
+    text-decoration: none;
+    color: inherit;
+
+    i {
+        color: inherit;
+    }
+}
+
+.btn {
+    @apply font-button;
+    transition: all .3s;
+    text-decoration: none;
+    width: max-content;
+    padding: .75rem 2.3rem;
+    font-size: 1.125rem;
+
+    &:hover {
+        .btn-icon {
+            transform: translateX(8px);
+        }
+    }
+}
+
+.karmamoving-btn {
+    @apply font-button text-lg w-max text-white;
+    transition: all .3s;
+    text-decoration: none;
+    padding: 20px 30px;
+    display: flex;
+    place-items: center;
+    gap: 10px;
+
+    &:hover {
+        .btn-icon {
+            transform: translateX(8px);
+        }
+    }
+}
+
+.karmamoving-btn-alt {
+    width: max-content;
+    color: #fff;
+    font-family: Oswald Bold, sans-serif;
+    transition: all 0.3s;
+    text-decoration: none;
+    padding: 10px 40px;
+    display: flex;
+    place-items: center;
+    gap: 10px;
+    font-size: 2.5rem;
+    border-radius: 2.5rem;
+
+    &:hover .btn-icon {
+        transform: translateX(8px);
+    }
+}
+
+
+.btn-blue {
+    @apply bg-secondary text-dark;
+    width: fit-content;
+
+     svg path{
+        @apply fill-white
+    }
+
+    &:hover {
+        @apply text-accent;
+
+
+        svg path{
+            @apply fill-secondary;
+        }
+
+    }
+}
+
+.btn-gray {
+    @apply bg-gray ;
+    width: fit-content;
+
+   
+
+    &:hover {
+        @apply text-secondary;
+    }
+}
+
+.btn-gradient {
+    width: 100%;
+    @apply text-[1.375rem] leading-[136%] font-body text-dark;
+    padding-top: 1.875rem !important;
+    padding-bottom: 1.875rem !important;
+
+
+    @screen lg {
+        width: auto;
+        @apply text-[1.75rem];
+    }
+
+    &:hover {
+        @apply text-accent;
+
+        svg path{
+            @apply fill-accent;
+        }
+    }
+}
+
+.btn-bold {
+    @apply font-semibold;
+}
+
+.btn-green {
+    @apply bg-secondary text-dark fill-dark;
+    transition: all .3s;
+
+    svg path{
+        @apply fill-dark;
+        }
+
+    &:hover {
+        @apply bg-primary;
+        cursor: pointer;
+    }
+}
+
+.btn-icon {
+    transition: .3s transform;
+}
+
+// .btn:last-child {
+//     border: none !important;
+// }
+
+@media screen and (max-width:991px) {
+    .btn {
+        width: 100% !important;
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width:768px) {
+    .btn {
+        width: 100% !important;
+        padding: 20px 0px;
+    }
+}
+
+.btn-primary {
+    @extend .btn;
+    @apply bg-primary text-white  fill-white;
+    transition: all .3s;
+    border: none;
+
+    &:hover {
+        @apply bg-secondary text-white;
+    }
+}
+
+.btn-secondary {
+    @extend .btn;
+    @apply bg-secondary text-dark;
+    border: 1px solid transparent;
+
+    svg path{
+        @apply fill-dark;
+    }
+
+    &:hover {
+        @apply bg-primary border-gray text-white;
+        cursor: pointer;
+        border: 1px solid;
+
+        svg path{
+            @apply fill-white;
+         }
+
+    }
+}
+
+.btn-ghost {
+    @extend .btn;
+    @apply border-primary fill-primary rounded-3xl text-primary;
+    border: 1px solid;
+    position: relative;
+
+    &:hover {
+        @apply text-white fill-white border-white;
+        cursor: pointer;
+    }
+
+    &_light {
+        @extend .btn-ghost;
+        @apply border-white text-white;
+    }
+
+    &_light:hover {
+        @apply border-secondary text-secondary;
+    }
+
+}
+
+.btn-link {
+    color: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &__primary {
+        @apply text-primary;
+
+        &:hover {
+            @apply text-primary;
+        }
+    }
+}
+
+
+
+
+// ICONS
+
+.icon-circle-primary {
+    @apply border border-primary;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+
+    &__big {
+        @extend .icon-circle-primary;
+        width: 3rem;
+        height: 3rem;
+    }
+}

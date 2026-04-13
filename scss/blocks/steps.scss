@@ -1,0 +1,53 @@
+.karmamoving-steps {
+    .steps-list {
+        .karmamoving-title {
+            margin-bottom: 0;
+            @apply text-accent;
+        }
+    }
+
+    .steps-grid {
+        display: grid;
+        grid-template: 120px 70px auto auto 72px / 1fr;
+        grid-template-areas: 'title'
+                            'subtitle'
+                            'image'
+                            'steps'
+                            'button';
+        align-items: start;
+
+
+        .step-title {
+            grid-area: title;
+            margin-bottom: 0;
+        }
+
+        .step-subtitle {
+            grid-area: subtitle;
+            margin-bottom: 0;
+        }
+
+        .step-image {
+            grid-area: image;
+        }
+
+        .step-button {
+            width: fit-content!important;
+            padding-left: 2.25rem !important;
+            padding-right: 2.25rem !important;
+        }
+
+        @screen lg {
+            grid-template: 170px 80px auto 150px / 1fr 1fr;
+            grid-template-areas: 'image title'
+                                'image subtitle'
+                                'image steps'
+                                'image button';
+            align-items: center;
+        }
+    }
+}
+
+.num-step {
+    min-width: 90px;
+}

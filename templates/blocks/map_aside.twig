@@ -1,0 +1,55 @@
+{#
+  Title: Map Aside
+  Description: Map with Content block
+  Category: formatting
+  Icon: location-alt
+  Keywords: map
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="karmamoving-mapaside karmamoving-h__600 flex flex-row justify-center items-center">
+	<div class="container mx-auto w-full flex flex-wrap items-center relative text-center section-spacing ">
+		<article class="w-full lg:w-6/12 text-center lg:text-left p-0 md:p-8 ">
+			{% if fields.title %}
+				<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase mb-8 text-left">
+					{{fields.title}}</h2>
+			{% endif %}
+			{% if fields.description %}
+				<div class="content-wrap mb-8 {% if fields.two_columns_layout %}w-full md:grid md:grid-cols-2 gap-6 text-center md:text-left{% else %}flex flex-col mx-auto w-full{% endif %}">
+					{{fields.description}}</div>
+			{% endif %}
+			{% if fields.button %}
+				<a href="{{fields.button.url}}" class="btn inline-block btn-primary">{{fields.button.title}}</a>
+			{% endif %}
+			<ul class="flex flex-col items-left lg:items-start">
+					<li class="flex flex-row items-start mb-4">
+						<img src="{{global.footer.contact_us.adress_block.icon.url}}" class="injectable w-6 h-6 fill-green mt-1 mr-3" title="{{ global.footer.contact_us.adress_block.icon.title }}" alt="{{ global.footer.contact_us.adress_block.icon.alt }}">
+						<span class='m-0 md:text-lg'>{{ global.footer.contact_us.adress_block.adress|striptags('<br>') }}</span>
+					</li>
+					<li class="flex flex-row items-start mb-4 clickable-link">
+						<img src="{{global.footer.contact_us.telephone_block.icon.url}}" class="injectable fill-green link-icon w-6 h-6  mr-3" title="{{ global.footer.contact_us.telephone_block.icon.title }}" alt="{{ global.footer.contact_us.telephone_block.icon.alt }}">
+						<a href="{{ global.footer.contact_us.telephone_block.number.url }}" class='link-text m-0 md:text-lg'>{{ global.footer.contact_us.telephone_block.number.title }}</a>
+					</li>
+					<li class="flex flex-row items-start mb-4 clickable-link">
+						<img src="{{global.footer.contact_us.email_block.icon.url}}" class="injectable fill-green link-icon w-6 h-6  mr-3" title="{{ global.footer.contact_us.email_block.icon.title }}" alt="{{ global.footer.contact_us.email_block.icon.alt }}">
+						<a href="{{ global.footer.contact_us.email_block.email.url }}" class='link-text m-0 md:text-lg max-sm:break-all'>{{ global.footer.contact_us.email_block.email.title }}</a>
+					</li>
+					<li class="flex flex-row items-start mb-4">
+						<img src="{{global.footer.contact_us.workin_hours.icon.url}}" class="injectable w-6 h-6 fill-green mr-3" title="{{ global.footer.contact_us.workin_hours.icon.title }}" alt="{{ global.footer.contact_us.workin_hours.icon.alt }}">
+						<p class="m-0 md:text-lg text-left">{{ global.footer.contact_us.workin_hours.hours }}</p>
+					</li>
+				</ul>
+		</article>
+		{% if fields.map_embed %}
+			<div class="w-full lg:w-6/12 location-wrapper mx-auto p-0 md:p-8">
+				{{ fields.map_embed }}
+			</div>
+		{% endif %}
+
+	</div>
+</section>

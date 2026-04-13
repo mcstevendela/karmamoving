@@ -1,0 +1,37 @@
+{#
+  Title: Simplecontent
+  Description: Simple Content block
+  Category: formatting
+  Icon: editor-alignleft
+  Keywords: about
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section class="karmamoving-simplecontent v1 section-spacing {{ block.className }}">
+	<div class="container mx-auto">
+
+		<div class="flex flex-col-reverse md:flex-row justify-between">
+		{% if fields.title %}
+			<h2 class="w-full md:w-1/2 text-left font-header text-4xl md:text-5xl font-semibold uppercase text-primary mb-6">
+				{{fields.title}}</h2>
+		{% endif %}
+		{% if fields.subtitle %}
+			<h3 class="w-full md:w-1/2 font-header !text-4xl md:!text-5xl font-semibold text-primary">
+				{{fields.subtitle}}</h3>
+		{% endif %}	
+		{% if fields.icon.url %}	
+			<img class='injectable max-md:mb-8' alt="{{ fields.icon.alt }}" title="{{ fields.icon.title }}" src="{{ fields.icon.url }}" title="{{ fields.icon.title }}">
+		{% endif %}	
+		</div>
+		<div class="karmamoving-content content-wrap mt-3 mb-8 {% if fields.two_columns_layout %}w-full md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-24{% else %}flex flex-col mx-auto w-full{% endif %}">
+			{{fields.description}}</div>
+		{% if fields.button %}
+			<a href="{{fields.button.url}}" class="btn inline-block btn-primary">{{fields.button.title}}</a>
+		{% endif %}
+	</div>
+</section>

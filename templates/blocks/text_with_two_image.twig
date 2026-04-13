@@ -1,0 +1,47 @@
+{#
+Title: Text With two Image
+Description: Text With two Image on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields %}
+	<section class="karmamoving-text-with-two-image section-spacing">
+		<article class="container mx-auto">
+			{% if fields.title %}
+				<div class="flex lg:flex-row flex-col gap-5">
+					<div class="w-full lg:w-6/12 text-blue1">
+						{% if fields.title %}
+							<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase lg:w-full">{{ fields.title }}</h2>
+						{% endif %}
+						{% if fields.sub_title %}
+							<p class="font-subtitle text-xl mt-4">{{ fields.sub_title }}</p>
+						{% endif %}
+						{% if fields.description_ %}
+							<p class="mt-4 lg:mt-6 mb-0 text-gray text-base md:text-lg">{{ fields.description_ }}</p>
+						{% endif %}
+					</div>
+					<div class="w-full lg:w-6/12 flex justify-start lg:justify-end flex-nowrap gap-5 max-2md:p-0" data-aos="fade-left">
+						{% if fields.image_1 %}
+							<figure>
+								<img class="w-100" src={{ fields.image_1 }} alt="welcome-1">
+							</figure>
+						{% endif %}
+						{% if fields.image_2 %}
+							<figure>
+								<img class="w-100" src={{ fields.image_2 }} alt="welcome-2">
+							</figure>
+						{% endif %}
+					</div>
+				</div>
+			{% endif %}
+		</article>
+	</section>
+{% endif %}

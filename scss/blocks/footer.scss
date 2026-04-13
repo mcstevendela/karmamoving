@@ -1,0 +1,21 @@
+.karmamoving-footer, .karmamoving-footer-copyright {
+    .container {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+
+        @screen lg {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    ul {
+        list-style: none;
+        padding-left: 0;
+        line-height: 1.2;
+    }
+
+    a {
+        @apply hover:text-accent;
+    }
+}

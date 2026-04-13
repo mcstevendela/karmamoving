@@ -1,0 +1,112 @@
+{#
+Title: Service Areas
+Description: Service area section
+Category: karmamoving-blocks
+Icon: admin-site
+Keywords: service area
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+
+{% if fields.version == 'v1' %}
+
+	{% if fields and fields.background_image %}
+		<section class="karmamoving-service-areas relative z-0 " style="background: url('{{ fields.background_image }}'); background-size: cover; background-position: center;" >
+			<div class="absolute -z-5 w-full h-full bg-cover opacity-80" style="background: {{fields.background_overlay_color}};" ></div>
+
+			<div class="container mx-auto flex pt-16">
+				<div class="grow hidden md:block w-full md:w-6/12"></div>
+				<div class="w-full md:w-6/12">
+					{% if fields.title %}
+						<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-white mb-4">{{ fields.title }}</h2>
+					{% endif %}
+					{% if fields.sub_title %}
+						<p class="karmamoving-subtitle-alt mr-2">{{ fields.sub_title }}</p>
+					{% endif %}
+				</div>
+			</div>
+			<div class="flex flex-col md:flex-row container mx-auto pb-16">
+				{% if fields.side_image %}
+					<figure class="w-full md:w-6/12 md:mt-[-10%]" data-aos="zoom-in">
+						<img class="w-full p-8" src="{{ fields.side_image }}" alt="Map outline">
+					</figure>
+				{% endif %}
+				<article class="w-full md:w-6/12 ">
+					<div class="">
+						<div class="ml-auto">
+							<div class="grid grid-cols-2">
+								{% if fields.cities and fields.city_icon %}
+									{% for city in fields.cities %}
+										{% if city.city_link.url == "#" or city.city_link.url == "" %}
+											<span class="flex items-center gap-7 max-2md:gap-5 text-white font-subtitle text-lg md:text-[22px] pt-4">
+												<img src={{ fields.city_icon.url }} alt="{{ fields.city_icon.alt }}">
+												<span class="link-text">{{ city.city_link.title }}</span>
+											</span>
+										{% else %}	
+
+										<a href="{{ city.city_link.url }}" class="clickable-link hover:text-accent flex items-center gap-7 max-2md:gap-5 text-white font-subtitle text-lg md:text-[22px] pt-4">
+											<img src={{ fields.city_icon.url }} alt="{{ fields.city_icon.alt }}">
+											<span class="link-text">{{ city.city_link.title }}</span>
+										</a>
+											{% endif %}
+									{% endfor %}
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</article>
+
+			</div>
+		</section>
+	{% endif %}
+
+{% elseif fields.version == 'v2' %}
+
+	{% if fields and fields.background_image %}
+		<section class="karmamoving-service-areas relative z-0 " style="background-color: rgba(0, 0, 0, 0.8);">
+			<div class="absolute -z-5 w-full h-full bg-cover" style="background: url('{{ fields.background_image }}'); background-size: cover; background-position: bottom left"></div>
+			<div class="w-full h-full absolute z-2 top-0 left-0" style="background-color: rgba(0, 0, 0, 0.8);"></div>
+			<div class="container mx-auto flex pt-24 relative z-2">
+				<div class="w-full text-center">
+					{% if fields.title %}
+						<h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-white mb-12">{{ fields.title }}</h2>
+					{% endif %}
+					{% if fields.sub_title %}
+						<p class="karmamoving-subtitle-alt mr-2">{{ fields.sub_title }}</p>
+					{% endif %}
+				</div>
+			</div>
+			<div class="flex flex-col md:flex-row container mx-auto pb-24 relative z-20">
+				{% if fields.side_image %}
+					<figure class="w-full md:w-6/12" data-aos="zoom-in">
+						<img class="w-full p-8" src="{{ fields.side_image }}" alt="Map outline">
+					</figure>
+				{% endif %}
+				<article class="w-full md:w-6/12 pt-16">
+					<div class="">
+						<div class="ml-auto pl-24">
+							<p class="font-header text-4xl md:text-5xl font-semibold uppercase text-white mb-8">{{ fields.state }}</p>
+							<div class="grid grid-cols-1">
+								{% if fields.cities and fields.city_icon %}
+									{% for city in fields.cities %}
+										<a href="{{ city.city_link.url }}" class="clickable-link flex items-center gap-7 max-2md:gap-5 text-white font-subtitle text-lg md:text-[28px] uppercase pt-9 max-2md:pt-6 hover:!text-accent">
+											<img src={{ fields.city_icon.url }} alt="{{ fields.city_icon.alt }}" width="20" height="auto">
+											<span class="link-text">{{ city.city_link.title }}</span>
+										</a>
+									{% endfor %}
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</article>
+
+			</div>
+		</section>
+	{% endif %}
+
+{% endif %}

@@ -1,0 +1,171 @@
+{#
+Title: Service block
+Description: Service block on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% if fields.version == 'v1' %}
+
+<section class="karmamoving-all-services v1 section-spacing">
+    <article class="container mx-auto">
+        <div class="md:flex grid-cols-1 mb-[34px]">
+            <div class="flex-auto w-full md:w-3/5 lg:w-80">
+                {% if fields.title %}
+                    <h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-primary mb-4">{{ fields.title }}</h2>
+                {% endif %}
+                {% if fields.sub_title %}
+                    <p class="font-subtitle text-xl text-primary">{{ fields.sub_title }}</p>
+                {% endif %}
+                {% if fields.description_ %}
+                    <p class="karmamoving-content md:w-60">{{ fields.description_ }}</p>
+                {% endif %}
+            </div>
+            <div class="flex flex-auto w-80 md:w-1/5">
+                {% if fields.right_side_image %}
+                    <figure>
+                        <img class="border-r-[1px] border-blue1 pr-5 w-100 injectable fill-black" src={{ fields.right_side_image }} alt="services-logo">
+                    </figure>
+                {% endif %}
+                {% if fields.right_side_title %}
+                    <p class="pl-5 font-subtitle uppercase text-blue1 text-[18px] lg:text-xl w-1/5 flex-auto lg:w-1/5 m-0">{{ fields.right_side_title }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div>
+            {% if fields.services %}
+                <div class="uppercase grid md:grid-cols-2 gap-x-5 gap-y-12">
+                    {% for service in fields.services %}
+                    {% if service.link.url  %}
+                        <a class="clickable-link" href="{{ service.link.url }}">
+                            {% if service.service_image %}
+                                <figure>
+                                    <img class="w-[574px] h-[300px] object-cover clickable-image" src={{ service.service_image }} alt="sevices-1">
+                                </figure>
+                            {% endif %}
+                                 {% if service.description %}
+                                <div class="mt-4 lg:mt-6 mb-0 text-gray  md:text-lg normal-case ">{{ service.description }}</div>
+                            {% endif %}
+                            {% if service.service_title %}
+                            <div class="flex items-center gap-4 mt-[10px] md:mt-5 icon-container">
+                                <h3 class="link-text font-header-light font-semibold text-blue1 text-lg md:text-2xl leading-[133%] !mb-0">{{ service.service_title }}</h3>
+                                {% if fields.icon_image %}
+                                    <img class=" w-[32px] h-[32px] md:w-10 md:h-10 clickable-icon injectable" src={{ fields.icon_image }} alt="arrow" />
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </a>
+                        {% else %}
+                        <div>
+                            {% if service.service_image %}
+                                <figure>
+                                    <img class="w-[574px] h-[300px] object-cover" src={{ service.service_image }} alt="sevices-1">
+                                </figure>
+                            {% endif %}
+                                 {% if service.description %}
+                                <div class="mt-4 lg:mt-6 mb-0 text-gray  md:text-lg normal-case ">{{ service.description }}</div>
+                            {% endif %}
+                            {% if service.service_title %}
+                            <div class="flex items-center gap-4 mt-[10px] md:mt-5 icon-container">
+                                <h3 class="font-header-light font-semibold text-blue1 text-lg md:text-2xl leading-[133%] !mb-0">{{ service.service_title }}</h3>
+                                {% if fields.icon_image %}
+                                    <img class=" w-[32px] h-[32px] md:w-10 md:h-10" src={{ fields.icon_image }} alt="arrow" />
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </article>
+</section>
+
+{% elseif fields.version == 'v2' %}
+
+<section class="karmamoving-all-services v2 section-spacing">
+    <article class="container mx-auto">
+        {% if fields.title %}
+            <h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-primary mb-12 text-center">{{ fields.title }}</h2>
+        {% endif %}
+        <div>
+            {% if fields.services %}
+                <div class="grid md:grid-cols-2 gap-x-5 gap-y-12">
+                    {% for service in fields.services %}
+                        <div class="px-2">
+                            <div class="why-choose-us-items px-8 py-8">
+                                {% if service.service_icon %}
+                                    <figure>
+                                        <img class="w-14 h-auto" src={{ service.service_icon }} alt="Service Icon">
+                                    </figure>
+                                {% endif %}
+                                {% if service.service_title %}
+                                    <div class="flex items-center gap-4 mt-[10px] md:mt-5 icon-container">
+                                        <h3 class="link-text font-header font-semibold text-blue1 text-2xl  mb-0">{{ service.service_title }}</h3>
+                                    </div>
+                                {% endif %}
+                                {% if service.description %}
+                                    <p class="mt-4 lg:mt-6 mb-0 text-gray md:text-lg normal-case lg:min-h-[85px]">{{ service.description }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </article>
+</section>
+
+{% elseif fields.version == 'v3' %}
+
+<section class="karmamoving-all-services section-spacing bg-primary">
+    <article class="container mx-auto">
+        {% if fields.title %}
+            <h2 class="font-header text-4xl md:text-5xl font-semibold uppercase text-white text-center mb-12">{{ fields.title }}</h2>
+        {% endif %}
+        <div>
+            {% if fields.services %}
+                <div class="grid md:grid-cols-2 gap-x-5 gap-y-12">
+                    {% for service in fields.services %}
+                        <a class="clickable-link relative overflow-hidden" href="{{ service.link.url }}">
+                            {% if service.service_image %}
+                                <figure>
+                                    <img class="w-100 clickable-image" src={{ service.service_image }} alt="sevices-1">
+                                </figure>
+                            {% endif %}
+                            <div class="w-full h-full absolute top-0 left-0 flex flex-col justify-end" style="background: linear-gradient(0deg, #1f290b 0%, rgba(0, 0, 0, 0.5) 30%); border: 2px solid #fff;">
+                                <div class="pl-8 pb-8">
+                                    {% if service.service_title %}
+                                        <p class="font-header font-semibold text-white text-lg md:text-3xl mb-0">{{ service.service_title }}</p>
+                                    {% endif %}
+                                    {% if service.description %}
+                                        <p class="mt-4 lg:mt-6 mb-0 text-white md:text-lg normal-case ">{{ service.description }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {# button #}
+            {% if fields.button %}
+                <div class="w-full pt-12">
+                    <a href="{{fields.button.url}}" class="step-button py-5 mt-0 btn btn-secondary  flex items-center justify-center gap-3 uppercase mx-auto">
+                        {{ fields.button.title }}
+                        <img class="injectable btn-icon fill-white" src="{{ site.theme.link }}/images/icons/next-arrow-dark.svg" alt="arrow" />
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </article>
+</section>
+
+{% endif %}

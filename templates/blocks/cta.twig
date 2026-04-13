@@ -1,0 +1,50 @@
+{#
+  Title: CTA
+  Description: Call To Action block
+  Category: karmamoving-blocks
+  Icon: table-row-before
+  Keywords: offer
+  Mode: edit
+  Align: left
+  PostTypes: page post
+  SupportsAlign: left right
+  SupportsMode: true
+  SupportsMultiple: true
+#}
+
+<section
+	class="karmamoving-cta overflow-hidden section-spacing h-auto w-full relative bg-accent {{ block.className }}" {# Background settings #} {% if fields.cta_background %} style="background-image: url('{{fields.cta_background.url}}'); background-size: cover; background-position: center; background-repeat: no-repeat;" {% endif %}>
+	{# Overlay #}
+	{% if fields.options.overlay %}
+		<div class="overlay" style="background-color:{{fields.options.overlay_color}}; opacity:{{fields.options.overlay_opacity}}; background-blend-mode: multiply;"></div>
+	{% endif %}
+	<div class="container mx-auto {% if fields.cta_layout %}flex flex-col{% else %}flex flex-col lg:flex-row flex-wrap justify-center lg:justify-between{% endif %}text-white">
+		<div class="w-full lg:w-1/2">
+			{% if fields.cta_title and fields.cta_subtitle%}
+				<div class="{% if fields.cta_layout %}text-left mb-8{% else %}text-left mb-4 lg:mb-0{% endif %}">
+					{% if fields.cta_title %}
+						<h2 class="karmamoving-title-alt" style="text-shadow: 6px 6px 4px rgba(0, 0, 0, 0.2);">{{ fields.cta_title}}</h2>
+					{% endif %}
+					{% if fields.cta_subtitle %}
+						<p class="karmamoving-subtitle-alt">{{ fields.cta_subtitle}}</p>
+					{% endif %}
+				</div>
+			{% else %}
+				{% if fields.cta_title %}
+					<p class="karmamoving-title-alt text-center lg:text-left" style="text-shadow: 6px 6px 4px rgba(0, 0, 0, 0.2);">{{ fields.cta_title}}</p>
+				{% endif %}
+				{% if fields.cta_subtitle %}
+					<h3 class="karmamoving-subtitle-alt">{{ fields.cta_subtitle}}</h3>
+				{% endif %}
+			{% endif %}
+		</div>
+		<div class="w-full lg:w-1/2 relative">
+			<img src="{{ fields.cta_icon.url}}" class="absolute z-10 cta-arrows hidden lg:block" width="auto" height="332">
+			{% for button in fields.cta_button %}
+				<a href="{{button.btn_link.url}}" class="karmamoving-btn-alt relative z-20 btn-blue uppercase mt-8 self-baseline {% if fields.cta_layout %}mx-auto{% else %} mx-auto lg:mr-0{% endif %}">
+					{{ button.btn_link.title }}
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>

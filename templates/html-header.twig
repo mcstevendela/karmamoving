@@ -1,0 +1,39 @@
+<!doctype html>
+<!--[if lt IE 9]><html class="ie lt-ie9 lt-ie8 lt-ie7" {{ site.language_attributes }}> <![endif]-->
+<!--[if IE 9]><html class="ie ie9 lt-ie9 lt-ie8" {{ site.language_attributes }}> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html {{ site.language_attributes }}>
+<!--<![endif]-->
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ global.favicon_image.url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ global.favicon_image.url|resize(32, 32) }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ global.favicon_image.url|resize(16, 16) }}">
+<link rel="mask-icon" href="{{ global.favicon_svg.url }}" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+{% if function('wp_head') %}
+{{function('wp_head')}}
+{% else %}
+	<style>
+	img.injectable {
+		max-width:40px;
+		max-height: 40px;
+	}
+	@media screen and (max-width:991px){
+		img.injectable {
+			max-width:30px;
+			max-height: 30px;
+		}
+	}
+	</style>
+{% endif %}
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+<meta property="og:image" content="/wp-content/uploads/2026/03/karma-moving.png">
+<meta name="twitter:image" content="/wp-content/uploads/2026/03/karma-moving.png">
+</head>

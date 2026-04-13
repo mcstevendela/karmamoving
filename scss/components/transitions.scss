@@ -1,0 +1,31 @@
+.tr-smooth {
+    transition: all .3s cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+.clickable-link {
+    .clickable-image {
+        transition: .3s transform;
+    }
+
+    .clickable-icon {
+        transition: .3s transform;
+    }
+
+    .link-text {
+        transition: .3s color;
+    }
+
+    &:hover {
+        .clickable-image {
+            transform: scale(1.04);
+        }
+
+        .link-icon {
+            @apply fill-accent;
+        }
+
+        .clickable-icon {
+            transform: translateX(8px);
+        }
+    }
+}

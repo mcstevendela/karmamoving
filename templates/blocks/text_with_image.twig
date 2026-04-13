@@ -1,0 +1,92 @@
+{#
+Title: Text With Image
+Description: Text With Image on The Side
+Category: karmamoving-blocks
+Icon: table-col-before
+Keywords: photo aside
+Mode: edit
+Align: left
+PostTypes: page post
+SupportsAlign: left right
+SupportsMode: true
+SupportsMultiple: fields
+#}
+
+{% for imagetext in fields.text_with_image %}
+{% if imagetext.photo_align == 'right' %}
+<section class="karmamoving-imagetext right section-spacing bg-white {{ block.className }}">
+	<article
+		class="container mx-auto flex flex-col lg:flex-row flex-wrap justify-between overflow-hidden text-left md:text-left gap-10 lg:gap-20">
+		{% if imagetext.title or imagetext.subtitle or imagetext.content %}
+		<div
+			class="flex-1 {% if imagetext.align_content %}my-auto {% else %}mb-0{% endif %}">
+			{% if imagetext.title %}
+				<h2>{{ imagetext.title}}</h2>
+			{% endif %}
+			{% if imagetext.subtitle %}
+				<h3 class="font-xl lg:text-[28px] font-semibold mb-6">{{ imagetext.subtitle }}</h3>
+			{% endif %}
+			{% if imagetext.content %}
+			<div class="karmamoving-content">{{ imagetext.content }}</div>
+			{% endif %}
+			{% if imagetext.button %}
+			<a href="{{ imagetext.button.url}}"
+				class="btn btn-secondary flex items-center gap-[10px] w-content  tracking-wider font-medium text-left"><span
+					class='text-xl'>{{imagetext.button.title}}</span><img
+					src="{{imagetext.icon.url}}" class="injectable inline-block fill-white h-6 w-6 mr-2"
+					title="{{imagetext.icon.title}}" alt="{{ imagetext.icon.alt }}">
+			</a>
+			{% endif %}
+		</div>
+		{% endif %}
+		{% if imagetext.photo %}
+		<figure
+			class="flex-1 max-md:mx-auto image-wrap relative">
+			<img class='md:min-h-[450px] max-h-[575px] object-cover' src="{{imagetext.photo.url}}"
+				title="{{imagetext.photo.title }}" alt="{{imagetext.photo.alt}}">
+		</figure>
+		{% endif %}
+	</article>
+</section>
+
+
+{% endif %}
+{% if imagetext.photo_align == 'left' %}
+<section class="karmamoving-imagetext left section-spacing bg-white {{ block.className }}">
+	<article
+		class="container mx-auto flex flex-col lg:flex-row-reverse flex-wrap justify-between overflow-hidden text-left md:text-left gap-10 lg:gap-20">
+		{% if imagetext.title or imagetext.subtitle or imagetext.content %}
+		<div
+			class="flex-1 {% if imagetext.align_content %}my-auto {% else %}mb-0{% endif %}">
+			{% if imagetext.title %}
+				<h2>{{ imagetext.title}}</h2>
+			{% endif %}
+			{% if imagetext.subtitle %}
+			<h3 class="lg:text-[28px] font-semibold mb-6 text-blue1">
+				{{ imagetext.subtitle }}</h3>
+			{% endif %}
+			<div class="karmamoving-content">{{ imagetext.content }}</div>
+			{% if imagetext.button %}
+			<a href="{{ imagetext.button.url}}"
+				class="btn btn-secondary flex items-center gap-[10px] w-content  tracking-wider font-medium text-left"><span
+					class='text-xl'>{{imagetext.button.title}} </span><img
+					src="{{imagetext.icon.url}}" title="{{imagetext.icon.title}}" alt="{{ imagetext.icon.alt }}"
+					class="injectable inline-block fill-white h-6 w-6 mr-2">
+			</a>
+			{% endif %}
+		</div>
+		{% endif %}
+		{% if imagetext.photo %}
+		<figure
+			class="flex-1 max-md:mx-auto image-wrap relative">
+			<img class='md:min-h-[450px] max-h-[575px] object-cover' src="{{imagetext.photo.url}}"
+				title="{{imagetext.photo.title }}" alt="{{imagetext.photo.alt}}">
+		</figure>
+		{% endif %}
+	</article>
+</section>
+{% endif %}
+{% endfor %}
+
+
+

@@ -1,0 +1,31 @@
+.premiermovers-faq {
+    .v2{
+        .openSlide  {
+            @apply bg-light;
+        }
+        .icons {
+            &.rotate {
+                @apply rotate-180;
+            }
+        }
+    }
+}
+
+.karmamoving-faq {
+    a {
+        @apply text-green;
+        text-decoration: underline;
+    }
+}
+.questions  {
+    &.active {
+        @apply bg-primary;
+        h3 {
+            color: white;
+        }
+        svg {
+            fill: white;
+        }
+    }
+      
+}

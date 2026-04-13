@@ -1,0 +1,107 @@
+<footer class="section-spacing pb-16 lg:pb-0 bg-primary">
+	<section class="karmamoving-footer relative">
+		<div class="container mx-auto flex flex-row flex-wrap text-white pb-[25px] lg:pb-[75px]">
+			{# ––––––––– FIRST COLUMN –––––––––––– #}
+			<article class="w-2/3 md:w-6/12 lg:w-2/12 lg:mr-10 flex flex-col text-left mb-8 md:pr-8 md:mb-8 lg:pr-0">
+				<p class="footer-column-title text-2xl lg:text-[32px] leading-[125%] uppercase font-header-light font-semibold letter-spacing-2 mb-6 text-white">
+					{{global.footer.about_us.title}}
+				</p>
+				<p class="footer-column-description md:text-lg mb-6">{{global.footer.about_us.description}}</p>
+				<div class="icons-wrap flex flex-row justify-start">
+					{% for icons in global.footer.about_us.social_icons %}
+							<a href="{{ icons.link.url}}" target="_blank" class='footer-social-icons clickable-link text-primary mr-4'>
+								<img class="injectable w-7 h-7 object-contain fill-secondary link-icon" title="{{icons.icon.title}}" alt="{{ icons.icon.alt }}" src="{{icons.icon.url}}">
+							</a>
+					{% endfor %}
+				</div>
+			</article>
+			{# ––––––––– SECOND COLUMN –––––––––––– #}
+			<nav class="w-full md:w-6/12 lg:w-3/12 flex flex-col text-left lg:text-left mb-8 md:mb-8 lg:pl-6" aria-label="services-navigation">
+				<p class="footer-column-title uppercase text-lg font-subtitle font-semibold letter-spacing-2 mb-6">
+					{{global.footer.services.title}}
+				</p>
+				<ul>
+					{% for links in global.footer.services.links %}
+						<li class="mb-4">
+							<a href="{{links.link.url}}" class="text-white md:text-lg">{{ links.link.title}}</a>
+						</li>
+					{% endfor %}
+
+				</ul>
+			</nav>
+			{# ––––––––– THIRD COLUMN –––––––––––– #}
+			<nav class="w-full md:w-6/12 lg:w-3/12 flex flex-col text-left lg:text-left mb-8 md:pr-8 md:mb-8 lg:pl-6 lg:pr-0" aria-label="location-navigation">
+				<p class="footer-column-title uppercase text-lg font-subtitle font-semibold letter-spacing-2 mb-6">
+					{{global.footer.areas.title}}
+				</p>
+				<ul>
+					{% for links in global.footer.areas.links %}
+						<li class="mb-4">
+							<a href="{{links.link.url}}" class="text-white md:text-lg">{{ links.link.title}}</a>
+						</li>
+					{% endfor %}
+
+				</ul>
+			</nav>
+			{# ––––––––– FOURTH COLUMN –––––––––––– #}
+			<nav class="w-full md:w-6/12 lg:w-3/12 flex flex-col text-left lg:text-left mb-8 md:mb-8 lg:pl-6" aria-label="address-navigation">
+				<p class="footer-column-title text-lg font-subtitle uppercase font-semibold letter-spacing-2 mb-6">
+					{{global.footer.contact_us.title}}
+				</p>
+				<ul class="flex flex-col items-left lg:items-start">
+					<li class="flex flex-row items-start mb-4">
+						<img src="{{global.footer.contact_us.adress_block.icon.url}}" class="injectable w-5 h-5 fill-secondary link-icon mt-1 mr-3" title="{{ global.footer.contact_us.adress_block.icon.title }}" alt="{{ global.footer.contact_us.adress_block.icon.alt }}">
+						<a href="https://maps.app.goo.gl/Y7JGjfFpBZtH1D3JA" class='link-text m-0 md:text-lg' target="_blank">{{ global.footer.contact_us.adress_block.adress|striptags('<br>') }}</a>
+					</li>
+					<li class="flex flex-row items-start mb-4">
+						<img src="{{global.footer.contact_us.telephone_block.icon.url}}" class="injectable fill-secondary link-icon w-5 h-5  mr-3" title="{{ global.footer.contact_us.telephone_block.icon.title }}" alt="{{ global.footer.contact_us.telephone_block.icon.alt }}">
+						<a href="{{ global.footer.contact_us.telephone_block.number.url }}" class='link-text m-0 md:text-lg'>{{ global.footer.contact_us.telephone_block.number.title }}</a>
+					</li>
+					<li class="flex flex-row items-start mb-4">
+						<img src="{{global.footer.contact_us.email_block.icon.url}}" class="injectable fill-secondary link-icon w-5 h-5  mr-3" title="{{ global.footer.contact_us.email_block.icon.title }}" alt="{{ global.footer.contact_us.email_block.icon.alt }}">
+						<a href="{{ global.footer.contact_us.email_block.email.url }}" class='link-text m-0 md:text-lg max-sm:break-all'>{{ global.footer.contact_us.email_block.email.title }}</a>
+					</li>
+					<li class="flex flex-row items-start mb-4">
+						<img src="{{global.footer.contact_us.workin_hours.icon.url}}" class="injectable w-5 h-5 fill-secondary mr-3" title="{{ global.footer.contact_us.workin_hours.icon.title }}" alt="{{ global.footer.contact_us.workin_hours.icon.alt }}">
+						<p class='m-0 md:text-lg'>{{ global.footer.contact_us.workin_hours.hours }}</p>
+					</li>
+				</ul>
+			</nav>
+		</div>
+		{# ––––––––– COPYRIGHT SECTION –––––––––––– #}
+	</section>
+	<section class='karmamoving-footer-copyright pt-8 pb-8' style="background: linear-gradient(90deg, #f4cb38 0%, #f4cb38 100%);">
+		<nav class="container mx-auto flex flex-col-reverse xl:flex-row items-left flex-wrap text-dark  text-left" aria-label="legal-navigation">
+			<p class="!mb-0 xl:mr-auto md:text-lg">Copyright &copy;
+				{{"now"|date('Y')}}
+				{{ global.copyright }}</p>
+			<ul class='flex flex-col md:flex-row lg:m-0 items-left mb-5'>
+				{% for links in global.copyright_links %}
+					<li class="mb-2 md:mb-0">
+						<a class="md:text-lg" href="{{links.link.url}}">{{ links.link.title }}
+							{% if not loop.last %}
+								<span class="hidden md:inline-block px-2">|</span>
+							{% endif %}
+						</a>
+					</li>
+				{% endfor %}
+			</ul>
+		</nav>
+	</section>
+</footer>
+
+{% if global.add_review_badge %}
+<div class="relative z-10 hidden md:block">  {{fn('do_shortcode', global.badge_shortcode|striptags)}}
+</div>
+{% endif %}
+
+<div class="fixed w-full md:w-auto bottom-0 md:bottom-10 right-0 md:right-6 flex z-10">
+{% if global.add_float_button %}
+  <a href="{{ global.float_button.url }}" target="{{ global.float_button.target }}" class="w-6/12 md:w-full flex justify-center items-center gap-[10px] btn btn-secondary btn-bold !border-2 !border-dark ">{{ global.float_button.title }}</a>
+{% endif %}
+{% if global.header_top.phone.phone_link and global.header_top.phone.phone_number and global.header_top.phone.phone_icon_for_desktop %}
+  <a href="{{global.header_top.phone.phone_link}}" class="w-6/12 flex justify-center items-center !rounded-none gap-[10px] btn btn-primary btn-bold  md:hidden">{{global.header_top.phone.phone_number }}</a>
+{% endif %}
+
+
+</div>

@@ -1,0 +1,18 @@
+.karmamoving-about__v3 {
+    padding: 6rem 0;
+}
+.karmamoving-about__v4 {
+max-height: 1000px;
+}
+.karmamoving-about__v5, .karmamoving-about__v8{
+    .section-image {
+        max-height: 900px;
+    }
+}
+.karmamoving-about__v7 {
+    img {
+        &:hover{
+            transform: scale(1.01);
+        }
+    }
+}
